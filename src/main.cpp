@@ -106,7 +106,7 @@ class ModifyAttemptCountPopup : public geode::Popup {
             return true;
         }
         void onClose(CCObject* sender) override {
-            inputNode->getInputNode()->detachWithIME();
+            inputNode->detachWithIME();
             Popup::onClose(sender);
         }
 
