@@ -33,7 +33,7 @@ class ModifyAttemptCountPopup : public geode::Popup {
         }
         void onSetButtonClick(CCObject* sender){
             if(inputNode->getString().empty()){return;}
-            int val = numFromString<int>(inputNode->getString()).unwrapOr(-1);
+            int val = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
             if (val > -1) {
                 setAttempts(val);
                 this->onClose(nullptr);
@@ -43,7 +43,7 @@ class ModifyAttemptCountPopup : public geode::Popup {
         }
         void onPlusButtonClick(CCObject* sender){
             if(inputNode->getString().empty()){return;}
-            int val = numFromString<int>(inputNode->getString()).unwrapOr(-1);
+            int val = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
             if (val > -1) {
                 addAttempts(val);
                 this->onClose(nullptr);
@@ -53,7 +53,7 @@ class ModifyAttemptCountPopup : public geode::Popup {
         }
         void onMinusButtonClick(CCObject* sender){
             if(inputNode->getString().empty()){return;}
-            int val = numFromString<int>(inputNode->getString()).unwrapOr(-1);
+            int val = geode::utils::numFromString<int>(inputNode->getString()).unwrapOr(-1);
             if (val > -1) {
                 subtractAttempts(val);
                 this->onClose(nullptr);
@@ -63,6 +63,7 @@ class ModifyAttemptCountPopup : public geode::Popup {
         }
         bool init(GJGameLevel* level) {
             if (!Popup::init(240.f, 160.f)) return false;
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
             attempts = &level->m_attempts;
 
             this->setTitle("Modify Attempt Count");
