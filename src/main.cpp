@@ -6,7 +6,7 @@ using namespace geode::prelude;
 
 class ModifyAttemptCountPopup : public geode::Popup {
     geode::SeedValueRSV* attempts;
-    CCTextInputNode* inputNode;
+    geode::TextInput* inputNode;
     protected:
         bool boundsCheck(int num){
             if ((*attempts > 0 && num > std::numeric_limits<int>::max() - *attempts) ||
@@ -68,11 +68,12 @@ class ModifyAttemptCountPopup : public geode::Popup {
             this->setTitle("Modify Attempt Count");
 
             auto menu = CCMenu::create();
+            menu->setContentSize(m_mainLayer->getContentSize());
+            menu->ignoreAnchorPointForPosition(false);
 
-            auto input = CCTextInputNode::create(100, 100, "Attempts", "bigFont.fnt");
-            input->setScale(0.75);
-            input->setPosition(CCPoint(this->m_mainLayer->getContentWidth() / 2.f, 170 ));
-            input->setAllowedChars("0123456789");
+            auto input = geode::TextInput::create(160.f, "Attempts", "bigFont.fnt");
+            input->setCommonFilter(geode::CommonFilter::Uint);
+            input->hideBG();
             inputNode = input;
 
             auto setSprite = ButtonSprite::create("Set");
@@ -98,8 +99,8 @@ class ModifyAttemptCountPopup : public geode::Popup {
             menu->addChildAtPosition(addButton, Anchor::Center, CCPoint(40, -50));
             menu->addChildAtPosition(removeButton, Anchor::Center, CCPoint(-39, -50));
             menu->updateLayout();
-            this->addChild(input);
-            this->addChild(menu);
+            m_mainLayer->addChildAtPosition(input, Anchor::Center, CCPoint(0, 5));
+            m_mainLayer->addChildAtPosition(menu, Anchor::Center);
 
             return true;
         }
